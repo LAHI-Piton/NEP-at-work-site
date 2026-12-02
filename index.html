@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NEP@WORK 2026 | Bringing NEP 2020 alive in secondary school classrooms</title>
+<meta name="description" content="NEP@WORK is a multi-stakeholder conference scaling NEP 2020 from classroom to work. 9 December 2026, India International Centre, New Delhi. Hosted by Lend A Hand India and iTEACH Schools.">
+<meta property="og:title" content="NEP@WORK 2026">
+<meta property="og:description" content="A multi-stakeholder conference scaling NEP 2020 from classroom to work. 9 December 2026, India International Centre, Delhi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens (colours taken from the NEP@WORK poster and agenda) ---------- */
+:root{
+  --brand:#03989e;        /* poster teal */
+  --brand-deep:#117276;   /* poster bottom band */
+  --brand-ink:#0b6a6e;    /* teal for text on light */
+  --cyan:#2bd4db;         /* poster accent stripes, decoration only */
+  --on-brand:#ffffff;
+  --bg:#ffffff;
+  --surface:#eef8f8;
+  --ink:#12302f;
+  --muted:#4d6b6b;
+  --line:#8fcfd2;
+  --card:#ffffff;
+  --todo-bg:#fff8ec;
+  --todo-ink:#7a4a05;
+  --todo-line:#e7b46a;
+  --font-display:"Anton","Impact","Arial Narrow Bold",sans-serif;
+  --font-body:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --wrap:1160px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --brand-deep:#0b5558; --brand-ink:#5fd0d5; --bg:#071e20; --surface:#0d2c2e;
+    --ink:#e6f4f4; --muted:#9fc0c0; --line:#2f6466; --card:#0f3335;
+    --todo-bg:#2e2410; --todo-ink:#f5cf8f; --todo-line:#8a6420;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --brand-deep:#0b5558; --brand-ink:#5fd0d5; --bg:#071e20; --surface:#0d2c2e;
+  --ink:#e6f4f4; --muted:#9fc0c0; --line:#2f6466; --card:#0f3335;
+  --todo-bg:#2e2410; --todo-ink:#f5cf8f; --todo-line:#8a6420;
+  color-scheme:dark;
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 84px);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:1.0625rem;line-height:1.7}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+img{max-width:100%;display:block}
+a{color:var(--brand-ink);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:4px}
+[tabindex="-1"]:focus{outline:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(1.1rem,4vw,2rem)}
+.skip{position:absolute;left:-999px;top:0;background:var(--brand-deep);color:#fff;padding:.6rem 1rem;z-index:100}
+.skip:focus{left:1rem;top:calc(env(safe-area-inset-top,0px) + .5rem)}
+h1,h2,h3{margin:0;line-height:1.1}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(2.2rem,5.2vw,3.5rem);letter-spacing:.01em;color:var(--brand-ink)}
+h3{font-size:1.15rem;font-weight:600}
+p{margin:0 0 1rem}
+.lead{font-size:clamp(1.1rem,2vw,1.25rem);max-width:62ch;color:var(--ink)}
+.muted{color:var(--muted)}
+section.block{padding:clamp(3.5rem,8vw,6rem) 0}
+section.block.tint{background:var(--surface)}
+.section-head{display:grid;gap:1rem;margin-bottom:clamp(2rem,4vw,3rem);max-width:760px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;padding:.7rem 1.4rem;border-radius:999px;font-family:var(--font-body);font-weight:600;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.btn-primary{background:var(--brand-deep);color:#fff}
+.btn-primary:hover{background:#0b5558}
+.btn-light{background:#fff;color:#0b6a6e}
+.btn-light:hover{background:#e3f5f5}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.8)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-outline{background:transparent;color:var(--brand-ink);border-color:var(--brand-ink)}
+.btn-outline:hover{background:var(--surface)}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* Placeholder for content still to be supplied */
+.todo{display:block;background:var(--todo-bg);color:var(--todo-ink);border:2px dashed var(--todo-line);border-radius:10px;padding:.8rem 1rem;font-size:.95rem;line-height:1.5}
+.todo strong{font-weight:600}
+span.todo{display:inline-block;padding:.15rem .55rem;border-radius:6px}
+
+/* ---------- Header ---------- */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:2px dashed var(--line)}
+.header-row{display:flex;align-items:center;gap:1rem;min-height:72px}
+.brand-link{display:flex;align-items:center;gap:.6rem;text-decoration:none;margin-right:auto}
+.logo-chip{background:#fff;border-radius:10px;padding:5px 8px;display:flex;align-items:center}
+.logo-chip img{height:38px;width:auto}
+.logo-chip.iteach img{height:42px}
+.main-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:.25rem}
+.main-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 .75rem;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem}
+.main-nav a:hover,.main-nav a[aria-current="page"]{color:var(--brand-ink);background:var(--surface)}
+.menu-btn{display:none;min-width:44px;min-height:44px;border:2px solid var(--line);background:transparent;border-radius:10px;color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
+.menu-btn svg{width:22px;height:22px}
+.header-row .btn{min-height:44px;padding:.5rem 1.1rem}
+@media (max-width: 960px){
+  .menu-btn{display:inline-flex}
+  .main-nav{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:2px dashed var(--line);display:none}
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;padding:.5rem clamp(1.1rem,4vw,2rem) 1rem}
+  .main-nav a{width:100%;min-height:48px;font-size:1.05rem}
+  .logo-chip img{height:30px}
+  .logo-chip.iteach img{height:34px}
+}
+@media (max-width: 420px){ .logo-chip.iteach{display:none} }
+
+/* ---------- Hero ---------- */
+.hero{background:var(--brand);color:#fff;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(1rem,3vw,2.5rem);align-items:end;padding-top:clamp(2.5rem,6vw,4.5rem)}
+.hero-copy{padding-bottom:clamp(1.5rem,4vw,3rem);position:relative;z-index:2}
+.hero h1{font-family:var(--font-display);font-weight:400;font-size:clamp(3.6rem,8.2vw,7rem);line-height:.92;letter-spacing:.005em;color:#fff;margin:0 0 1.1rem}
+.hero .tagline{font-weight:700;font-style:italic;font-size:clamp(1.35rem,2.8vw,2.05rem);line-height:1.25;max-width:20ch;margin:0}
+.hero-photo{align-self:end;position:relative;z-index:1;margin-right:calc(-1 * (max(0px, (100vw - var(--wrap)) / 2) + clamp(1.1rem,4vw,2rem)))}
+.hero-photo img{width:100%;height:auto}
+.flight{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.plane-hero{position:absolute;left:86.7%;top:15.3%;width:clamp(40px,4.5vw,60px);height:auto;transform:translate(-12%,-62%);z-index:0;pointer-events:none}
+.plane-hero path{fill:none;stroke:#fff;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.flight path{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:7 9;opacity:.85;vector-effect:non-scaling-stroke}
+.hero-band{background:var(--brand-deep);color:#fff;position:relative;z-index:2}
+.band-grid{display:grid;grid-template-columns:1fr 1.15fr auto;gap:clamp(1rem,3vw,2.5rem);align-items:center;padding-top:clamp(1.5rem,3.5vw,2.2rem);padding-bottom:clamp(1.5rem,3.5vw,2.2rem)}
+.band-grid p{margin:0}
+.band-title{font-weight:600;font-size:clamp(1.05rem,1.8vw,1.25rem);line-height:1.45}
+.when strong{display:block;font-size:clamp(1.3rem,2.4vw,1.7rem);line-height:1.2}
+.when .hours{display:block;font-weight:600;font-size:1.05rem;margin:.15rem 0 .35rem}
+.when address{font-style:normal;font-size:.98rem;line-height:1.5;opacity:.95}
+.band-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+@media (max-width: 900px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-photo{margin:0 calc(-1 * clamp(1.1rem,4vw,2rem))}
+  .band-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion: no-preference){
+  .flight path{stroke-dashoffset:0;animation:fly-path 1.8s ease-out both .2s}
+  .plane-hero{animation:fly-plane .5s ease-out both 1.8s}
+  @keyframes fly-path{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  @keyframes fly-plane{from{opacity:0;transform:translate(calc(-12% - 14px),calc(-62% + 10px))}to{opacity:1;transform:translate(-12%,-62%)}}
+}
+
+/* ---------- Why ---------- */
+.why-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.goals{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;border-top:2px dashed var(--line);border-left:2px dashed var(--line)}
+.goals li{padding:1.3rem 1.2rem;border-right:2px dashed var(--line);border-bottom:2px dashed var(--line)}
+.goals h3{font-family:var(--font-display);font-weight:400;font-size:1.7rem;color:var(--brand-ink);margin-bottom:.35rem;letter-spacing:.01em}
+.goals p{margin:0;font-size:.95rem;color:var(--muted);line-height:1.55}
+@media (max-width: 860px){ .why-grid{grid-template-columns:1fr} }
+@media (max-width: 460px){ .goals{grid-template-columns:1fr} }
+
+/* ---------- NEP pathway ---------- */
+.policy-intro{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:end;margin-bottom:clamp(2rem,4vw,3rem)}
+.stat{border:2px dashed var(--line);border-radius:14px;padding:1.2rem 1.3rem;background:var(--card)}
+.stat .num{font-family:var(--font-display);font-size:clamp(2.6rem,6vw,3.6rem);line-height:1;color:var(--brand-ink);display:block;margin-bottom:.4rem}
+.stat p{margin:0;font-size:.98rem;line-height:1.55}
+.path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;position:relative}
+.path::before{content:"";position:absolute;left:1.5rem;right:1.5rem;top:27px;border-top:2px dashed var(--brand-ink);opacity:.55}
+.stage{position:relative}
+.stage-marker{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.dot{width:56px;height:56px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;flex:none;position:relative;z-index:1;box-shadow:0 0 0 6px var(--surface)}
+.dot svg{width:26px;height:26px}
+.stage h3{font-family:var(--font-display);font-weight:400;font-size:1.9rem;letter-spacing:.01em;background:var(--surface);padding-right:.7rem;position:relative;z-index:1}
+.stage-card{background:var(--card);border-radius:14px;padding:1.2rem 1.25rem;border:1px solid var(--line)}
+.stage-card ul{margin:0;padding:0;list-style:none;display:grid;gap:1rem}
+.stage-card li{font-size:.97rem;line-height:1.55}
+.ref{display:inline-block;margin-top:.2rem;font-size:.82rem;font-weight:600;color:var(--brand-ink)}
+.target{margin-top:clamp(2rem,4vw,2.8rem);display:grid;grid-template-columns:auto 1fr;gap:1.25rem;align-items:center;background:var(--brand-deep);color:#fff;border-radius:16px;padding:1.4rem 1.6rem}
+.target .big{font-family:var(--font-display);font-size:clamp(2.6rem,6vw,3.8rem);line-height:1}
+.target p{margin:0}
+.target a{color:#fff}
+.sources{margin-top:1.25rem;font-size:.88rem;color:var(--muted)}
+@media (max-width: 900px){
+  .policy-intro{grid-template-columns:1fr}
+  .path{grid-template-columns:1fr;gap:1.5rem}
+  .path::before{left:27px;right:auto;top:28px;bottom:28px;border-top:0;border-left:2px dashed var(--brand-ink)}
+  .stage-card{margin-left:72px}
+  .target{grid-template-columns:1fr}
+}
+
+/* ---------- Audiences ---------- */
+.aud{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px dashed var(--line);border-left:2px dashed var(--line)}
+.aud li{padding:1.25rem;border-right:2px dashed var(--line);border-bottom:2px dashed var(--line)}
+.aud h3{margin-bottom:.35rem}
+.aud p{margin:0;font-size:.92rem;color:var(--muted);line-height:1.5}
+@media (max-width: 900px){ .aud{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width: 480px){ .aud{grid-template-columns:1fr} }
+
+/* ---------- Agenda (dashed table, like the poster) ---------- */
+.agenda{border:2px dashed var(--line);border-radius:4px}
+.slot{display:grid;grid-template-columns:150px 1fr;border-bottom:2px dashed var(--line)}
+.slot:last-child{border-bottom:0}
+.slot time{font-family:var(--font-display);font-size:1.45rem;color:var(--brand-ink);padding:1.2rem 1.25rem;border-right:2px dashed var(--line);letter-spacing:.01em;line-height:1.2}
+.slot-body{padding:1.15rem 1.35rem}
+.slot-body h3{font-size:1.12rem;margin-bottom:.3rem}
+.slot-body p{margin:0;color:var(--muted);font-size:.96rem;line-height:1.55}
+.slot.pause{background:var(--surface)}
+.slot.pause time{font-size:1.15rem;color:var(--muted)}
+.slot.pause h3{font-weight:500;color:var(--muted)}
+@media (max-width: 600px){
+  .slot{grid-template-columns:1fr}
+  .slot time{border-right:0;padding:.9rem 1.1rem 0;font-size:1.3rem}
+  .slot-body{padding:.35rem 1.1rem 1.1rem}
+}
+
+/* ---------- Speakers / spotlight ---------- */
+.session-list{display:grid;gap:1.25rem}
+.session{border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.3rem;background:var(--card)}
+.session h3{margin-bottom:.8rem}
+.session h3 small{display:block;font-weight:500;font-size:.85rem;color:var(--muted);margin-top:.2rem}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem}
+.person{display:grid;grid-template-columns:64px 1fr;gap:.85rem;align-items:center}
+.person img,.person .ph{width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--surface);display:grid;place-items:center;color:var(--brand-ink);font-family:var(--font-display);font-size:1.4rem}
+.person strong{display:block;line-height:1.3}
+.person span{display:block;font-size:.88rem;color:var(--muted);line-height:1.4}
+.person a{font-size:.88rem;font-weight:600}
+.soon{border:2px dashed var(--line);border-radius:14px;padding:clamp(1.5rem,4vw,2.2rem);display:grid;grid-template-columns:auto 1fr;gap:1.25rem;align-items:center;background:var(--card)}
+.soon svg{width:64px;height:64px;color:var(--brand-ink)}
+.soon h3{font-family:var(--font-display);font-weight:400;font-size:1.8rem;color:var(--brand-ink);margin-bottom:.3rem;letter-spacing:.01em}
+.soon p{margin:0;color:var(--muted)}
+.soon ul{margin:.6rem 0 0;padding-left:1.1rem;color:var(--muted);font-size:.95rem}
+.orgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+.org{border:1px solid var(--line);border-radius:14px;padding:1.2rem;background:var(--card)}
+.org img{height:44px;width:auto;margin-bottom:.8rem;background:#fff;border-radius:6px;padding:4px}
+@media (max-width: 520px){ .soon{grid-template-columns:1fr} }
+
+/* ---------- Venue ---------- */
+.venue-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem)}
+.venue-card{background:var(--brand-deep);color:#fff;border-radius:18px;padding:clamp(1.4rem,3vw,2rem);position:relative;overflow:hidden}
+.venue-card h3{font-family:var(--font-display);font-weight:400;font-size:clamp(1.8rem,3.5vw,2.4rem);letter-spacing:.01em;margin-bottom:.6rem}
+.venue-card address{font-style:normal;font-size:1.05rem;line-height:1.6;margin-bottom:1.25rem}
+.facts{list-style:none;margin:0;padding:0;border-top:2px dashed var(--line)}
+.facts li{display:grid;grid-template-columns:150px 1fr;gap:1rem;padding:1rem 0;border-bottom:2px dashed var(--line)}
+.facts dt,.facts .k{font-weight:600}
+@media (max-width: 860px){ .venue-grid{grid-template-columns:1fr} }
+@media (max-width: 480px){ .facts li{grid-template-columns:1fr;gap:.2rem} }
+
+/* ---------- Hosts ---------- */
+.hosts{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.host{border:1px solid var(--line);border-radius:16px;padding:1.4rem;background:var(--card);display:grid;gap:.9rem;align-content:start}
+.host .logo-chip{justify-self:start;padding:8px 10px;border:1px solid #d7ecec}
+.host .logo-chip img{height:52px}
+.host .logo-chip.tall img{height:84px}
+.host p{margin:0}
+.host .motto{font-weight:600;font-style:italic;color:var(--brand-ink)}
+@media (max-width: 760px){ .hosts{grid-template-columns:1fr} }
+
+/* ---------- FAQ ---------- */
+.faq{max-width:820px;border-top:2px dashed var(--line)}
+.faq details{border-bottom:2px dashed var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:56px;padding:.9rem 0;font-weight:600;font-size:1.05rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .chev{width:28px;height:28px;flex:none;border-radius:50%;border:2px solid var(--brand-ink);color:var(--brand-ink);display:grid;place-items:center;transition:transform .2s}
+.faq summary .chev svg{width:14px;height:14px}
+.faq details[open] summary .chev{transform:rotate(45deg)}
+.faq .answer{padding:0 0 1.2rem;color:var(--muted);max-width:68ch}
+.faq .answer p:last-child{margin:0}
+
+/* ---------- Final CTA + footer ---------- */
+.final{background:var(--brand);color:#fff;position:relative;overflow:hidden}
+.final .wrap{padding-top:clamp(3.5rem,8vw,5.5rem);padding-bottom:clamp(3.5rem,8vw,5.5rem);position:relative;z-index:1}
+.final h2{color:#fff;font-size:clamp(2.6rem,7vw,5rem);max-width:18ch;margin-bottom:1rem}
+.final p{font-size:1.15rem;font-weight:600;max-width:46ch;margin-bottom:1.6rem}
+.final .flight-small{position:absolute;right:3vw;bottom:24px;width:min(46vw,520px);height:auto;opacity:.9}
+.final .flight-small path{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:7 9}
+.final .flight-small .plane{fill:none;stroke:#fff;stroke-width:2.2;stroke-linejoin:round}
+.site-footer{background:var(--brand-deep);color:#e6f4f4;padding:2.5rem 0 calc(2.5rem + env(safe-area-inset-bottom,0px))}
+.footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:2rem}
+.site-footer a{color:#fff}
+.site-footer h3{font-size:1rem;margin-bottom:.6rem;color:#fff}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+.footer-logos{display:flex;gap:.75rem;margin-bottom:1rem;flex-wrap:wrap}
+.hash{font-family:var(--font-display);font-size:1.8rem;letter-spacing:.02em;color:#fff;margin:0}
+.site-footer .todo{background:rgba(255,255,255,.08);color:#fde7c0;border-color:#e7b46a}
+.legal{margin-top:2rem;padding-top:1.2rem;border-top:2px dashed rgba(255,255,255,.3);font-size:.85rem;opacity:.9}
+@media (max-width: 760px){ .footer-grid{grid-template-columns:1fr} }
+
+/* ---------- Past editions view ---------- */
+.page-hero{background:var(--brand);color:#fff;padding:clamp(3rem,7vw,5rem) 0 clamp(2.5rem,5vw,3.5rem)}
+.page-hero h1{font-family:var(--font-display);font-weight:400;font-size:clamp(3rem,8vw,5.6rem);line-height:.95;margin-bottom:.8rem}
+.page-hero p{font-size:1.15rem;font-weight:600;max-width:52ch;margin:0}
+.edition{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:start}
+.edition h2{margin-bottom:1rem}
+.quote{margin:0;border-left:0;padding:1.4rem 1.5rem;background:var(--surface);border-radius:16px;position:relative}
+.quote p{font-size:1.2rem;font-weight:600;font-style:italic;line-height:1.5}
+.quote footer{color:var(--muted);font-size:.95rem}
+.takeaways{margin:0;padding-left:1.2rem;display:grid;gap:.6rem}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.75rem}
+.gallery button{padding:0;border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:var(--surface);aspect-ratio:4/3}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.gallery button:hover img{transform:scale(1.03)}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:2rem;text-align:center;color:var(--muted)}
+.empty svg{width:48px;height:48px;margin:0 auto .6rem;color:var(--brand-ink)}
+dialog.lightbox{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);width:100%}
+dialog.lightbox::backdrop{background:rgba(3,20,22,.88)}
+.lb-inner{position:relative;display:grid;gap:.6rem}
+.lb-inner img{width:100%;max-height:80vh;object-fit:contain;border-radius:10px;background:#000}
+.lb-inner p{color:#fff;margin:0;text-align:center;font-size:.95rem}
+.lb-controls{display:flex;justify-content:center;gap:.75rem}
+.lb-controls button{min-width:48px;min-height:48px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;font:600 1rem var(--font-body);cursor:pointer;padding:0 1rem}
+.lb-controls button:hover{background:rgba(255,255,255,.15)}
+@media (max-width: 860px){ .edition{grid-template-columns:1fr} }
+
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand-link" href="#top" aria-label="NEP@WORK home">
+      <span class="logo-chip"><img src="images/lahi.webp" alt="Lend A Hand India" width="155" height="42"></span>
+      <span class="logo-chip iteach"><img src="images/iteach.webp" alt="iTEACH Schools" width="32" height="42"></span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#agenda">Agenda</a></li>
+        <li><a href="#speakers">Speakers</a></li>
+        <li><a href="#venue">Venue</a></li>
+        <li><a href="#past-editions" data-view-link="past-editions">Past editions</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary js-register" href="#" target="_blank" rel="noopener">Register now</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<!-- ================= VIEW: EVENT PAGE ================= -->
+<div id="view-home" data-view="home">
+
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <svg class="flight" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M40 520 C 260 470, 420 380, 520 300 S 760 170, 1040 92"/>
+    </svg>
+    <svg class="plane-hero" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 3 2 11l8 3 3 8z"/><path d="m10 14 12-11"/></svg>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-title">NEP@WORK</h1>
+        <p class="tagline">Bringing NEP 2020 alive in secondary school classrooms</p>
+      </div>
+      <div class="hero-photo">
+        <img src="images/hero.webp" alt="Three secondary school students in uniform measuring and marking a sheet of plywood together in a school workshop" width="1200" height="860">
+      </div>
+    </div>
+    <div class="hero-band">
+      <div class="wrap band-grid">
+        <p class="band-title">A multi-stakeholder conference scaling NEP 2020 from classroom to work.</p>
+        <div class="when">
+          <strong>9 December 2026</strong>
+          <span class="hours">Wednesday, 10 AM to 5 PM</span>
+          <address>Multipurpose Hall, India International Centre, 40 Max Mueller Marg, Lodhi Gardens, Delhi</address>
+        </div>
+        <div class="band-actions">
+          <a class="btn btn-light js-register" href="#" target="_blank" rel="noopener">Register now
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#agenda">See the agenda</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section class="block" id="about" aria-labelledby="why-title">
+    <div class="wrap why-grid">
+      <div class="section-head" style="margin-bottom:0">
+        <h2 id="why-title">Why NEP@WORK</h2>
+        <p class="lead">NEP 2020 set out a vision of school education that prepares young people for life and for work. Six years on, progress is real but uneven: some states and schools are showing what’s possible, while many secondary classrooms have yet to feel the change.</p>
+        <p>NEP@WORK, now in its second edition, brings together the people doing this work, from state leaders and principals to employers, funders and students, to look honestly at what’s working and what it will take to go further.</p>
+      </div>
+      <ul class="goals" aria-label="What the conference sets out to do">
+        <li><h3>Celebrate</h3><p>Recognise the states, schools and teams already putting NEP 2020 into practice.</p></li>
+        <li><h3>Learn</h3><p>Hear what’s working, and what isn’t, from practitioners, students and each other.</p></li>
+        <li><h3>Define outcomes</h3><p>Agree on what success should look like for students moving from classroom to work.</p></li>
+        <li><h3>Scale</h3><p>Find the partnerships and investment needed to take what works further.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- What NEP says -->
+  <section class="block tint" id="nep" aria-labelledby="nep-title">
+    <div class="wrap">
+      <div class="policy-intro">
+        <div class="section-head" style="margin-bottom:0">
+          <h2 id="nep-title">What NEP 2020 says about learning for work</h2>
+          <p class="lead">The policy treats vocational education as part of every student’s schooling, not a separate track, and sets out to end the lower status it has long carried. It plans for skill exposure to begin in Grade 6 and continue through secondary school and beyond.</p>
+        </div>
+        <div class="stat">
+          <span class="num">Under 5%</span>
+          <p>of India’s workforce had received formal vocational education, according to 12th Five-Year Plan estimates cited in the policy. <a class="ref" href="https://www.education.gov.in/sites/upload_files/mhrd/files/NEP_Final_English_0.pdf" target="_blank" rel="noopener">NEP para 16.1</a></p>
+        </div>
+      </div>
+
+      <ol class="path" aria-label="Where NEP 2020 brings in skills, from Grade 6 onwards">
+        <li class="stage">
+          <div class="stage-marker">
+            <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.7 6.3 3 3L8 19H5v-3z"/><path d="m13 8 3 3"/></svg></span>
+            <h3>Grades 6–8</h3>
+          </div>
+          <div class="stage-card"><ul>
+            <li>A hands-on course that lets students try a sample of local crafts, such as carpentry, electrical work, metal work, gardening and pottery.<br><a class="ref" href="https://www.education.gov.in/sites/upload_files/mhrd/files/NEP_Final_English_0.pdf" target="_blank" rel="noopener">NEP para 4.26</a></li>
+            <li>A 10-day bagless period in which every student interns with local vocational experts such as carpenters, gardeners, potters and artists. National guidelines for these bagless days were released in July 2024.<br><a class="ref" href="https://eparlib.sansad.in/bitstream/123456789/2983846/1/AU1031_xB4WeE.pdf" target="_blank" rel="noopener">NEP para 4.26 and Lok Sabha reply, Dec 2024</a></li>
+          </ul></div>
+        </li>
+        <li class="stage">
+          <div class="stage-marker">
+            <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v12H3z"/><path d="M8 7V5h8v2M3 12h18"/></svg></span>
+            <h3>Grades 9–12</h3>
+          </div>
+          <div class="stage-card"><ul>
+            <li>Students choose subjects more freely, including vocational ones, with no hard separation between academic and vocational streams.<br><a class="ref" href="https://www.education.gov.in/sites/upload_files/mhrd/files/NEP_Final_English_0.pdf" target="_blank" rel="noopener">NEP para 4.9</a></li>
+            <li>Internships to learn vocational subjects can continue through Grades 6–12, including during holidays.<br><a class="ref" href="https://www.education.gov.in/sites/upload_files/mhrd/files/NEP_Final_English_0.pdf" target="_blank" rel="noopener">NEP para 4.26</a></li>
+            <li>Vocational education is brought into mainstream schools in phases, starting with exposure in middle and secondary school.<br><a class="ref" href="https://www.education.gov.in/sites/upload_files/mhrd/files/NEP_Final_English_0.pdf" target="_blank" rel="noopener">NEP para 16.4</a></li>
+          </ul></div>
+        </li>
+        <li class="stage">
+          <div class="stage-marker">
+            <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 2 11l8 3 3 8z"/><path d="m10 14 4-4"/></svg></span>
+            <h3>Beyond school</h3>
+          </div>
+          <div class="stage-card"><ul>
+            <li>Vocational courses are offered alongside degree programmes in colleges and universities.<br><a class="ref" href="https://www.education.gov.in/sites/upload_files/mhrd/files/NEP_Final_English_0.pdf" target="_blank" rel="noopener">NEP para 16.5</a></li>
+            <li>‘Lok Vidya’, the vocational knowledge developed in India over generations, is brought into vocational courses.<br><a class="ref" href="https://www.education.gov.in/sites/upload_files/mhrd/files/NEP_Final_English_0.pdf" target="_blank" rel="noopener">NEP para 16.5</a></li>
+            <li>A common framework helps learners move between general and vocational education.<br><a class="ref" href="https://www.education.gov.in/sites/upload_files/mhrd/files/NEP_Final_English_0.pdf" target="_blank" rel="noopener">NEP para 16.8</a></li>
+          </ul></div>
+        </li>
+      </ol>
+
+      <div class="target">
+        <span class="big">50% by 2025</span>
+        <p>NEP 2020 set a goal that at least half of all learners in schools and higher education would have exposure to vocational education by 2025 (<a href="https://www.education.gov.in/sites/upload_files/mhrd/files/NEP_Final_English_0.pdf" target="_blank" rel="noopener">para 16.5</a>). That date has passed. NEP@WORK asks where things stand, and what it will take to reach every secondary classroom.</p>
+      </div>
+      <p class="sources">Sources: <a href="https://www.education.gov.in/sites/upload_files/mhrd/files/NEP_Final_English_0.pdf" target="_blank" rel="noopener">National Education Policy 2020, Ministry of Education</a>; <a href="https://eparlib.sansad.in/bitstream/123456789/2983846/1/AU1031_xB4WeE.pdf" target="_blank" rel="noopener">Lok Sabha Unstarred Question 1031, answered 2 December 2024</a>. Summaries are paraphrased; please refer to the policy text for exact wording.</p>
+    </div>
+  </section>
+
+  <!-- Who should attend -->
+  <section class="block" id="attend" aria-labelledby="attend-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="attend-title">Who should attend</h2>
+        <p class="lead">Anyone working to connect secondary school learning with livelihoods. Here’s where each group will find the most to take back.</p>
+      </div>
+      <ul class="aud">
+        <li><h3>School leaders</h3><p>The live classroom demo and the Learning to Livelihoods panel.</p></li>
+        <li><h3>Teachers</h3><p>A live NEP 2020 classroom at 12:00 PM, with students.</p></li>
+        <li><h3>Policymakers</h3><p>State leaders on the challenges of implementing NEP 2020.</p></li>
+        <li><h3>Funders</h3><p>Investing in NEP 2020: a session on what funders look for.</p></li>
+        <li><h3>Researchers</h3><p>The Spotlight on what early adopters are trying and learning.</p></li>
+        <li><h3>Practitioners</h3><p>Lightning talks and stalls from organisations doing this work.</p></li>
+        <li><h3>Industry representatives</h3><p>A seat at the table on what work-ready classrooms need.</p></li>
+        <li><h3>Students</h3><p>The student experience zone and a student voice on the panel.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Agenda -->
+  <section class="block tint" id="agenda" aria-labelledby="agenda-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="agenda-title">Agenda</h2>
+        <p class="lead">Wednesday, 9 December 2026. Registration opens at 9:30 AM.</p>
+      </div>
+      <div class="agenda" id="agenda-list" role="list"></div>
+    </div>
+  </section>
+
+  <!-- Speakers -->
+  <section class="block" id="speakers" aria-labelledby="speakers-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="speakers-title">Speakers</h2>
+        <p class="lead">State education leaders, school principals, employers, funders, practitioners and students, grouped by session.</p>
+      </div>
+      <div id="speakers-list"></div>
+    </div>
+  </section>
+
+  <!-- Spotlight -->
+  <section class="block tint" id="spotlight" aria-labelledby="spotlight-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="spotlight-title">Spotlight and stalls</h2>
+        <p class="lead">Organisations trying NEP 2020 ideas in classrooms give three-minute lightning talks at 3:00 PM, then share their work at stalls through networking.</p>
+      </div>
+      <div id="spotlight-list"></div>
+    </div>
+  </section>
+
+  <!-- Venue -->
+  <section class="block" id="venue" aria-labelledby="venue-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="venue-title">Venue and getting there</h2></div>
+      <div class="venue-grid">
+        <div class="venue-card">
+          <h3>India International Centre</h3>
+          <address>Multipurpose Hall<br>40 Max Mueller Marg<br>Lodhi Gardens, New Delhi</address>
+          <a class="btn btn-light" href="https://www.google.com/maps/search/?api=1&amp;query=India+International+Centre+40+Max+Mueller+Marg+New+Delhi" target="_blank" rel="noopener">Open in Google Maps
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+        <ul class="facts">
+          <li><span class="k">Date</span><span>Wednesday, 9 December 2026</span></li>
+          <li><span class="k">Registration</span><span>Opens at 9:30 AM, with a student experience zone</span></li>
+          <li><span class="k">Sessions</span><span>10:00 AM to 4:15 PM, then closing and networking</span></li>
+          <li><span class="k">Meals</span><span>Tea break, lunch and evening snacks are on the agenda</span></li>
+          <li><span class="k">Parking and metro</span><span><span class="todo"><strong>To add:</strong> parking arrangements and nearest metro station</span></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hosts -->
+  <section class="block tint" id="hosts" aria-labelledby="hosts-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="hosts-title">About the hosts</h2></div>
+      <div class="hosts">
+        <article class="host">
+          <span class="logo-chip"><img src="images/lahi.webp" alt="Lend A Hand India" width="193" height="52"></span>
+          <p class="motto">Building a skilled tomorrow</p>
+          <p class="todo"><strong>To add:</strong> two to three lines about Lend A Hand India, supplied by the team.</p>
+        </article>
+        <article class="host">
+          <span class="logo-chip tall"><img src="images/iteach.webp" alt="iTEACH Schools" width="64" height="84"></span>
+          <p class="todo"><strong>To add:</strong> two to three lines about iTEACH Schools, supplied by the team.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="faq-title">Questions</h2></div>
+      <div class="faq">
+        <details>
+          <summary>How do I register?<span class="chev" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+          <div class="answer"><p>Fill in the <a class="js-register" href="#" target="_blank" rel="noopener">registration form</a>. It opens a Google Form in a new tab.</p></div>
+        </details>
+        <details>
+          <summary>Is there a registration fee?<span class="chev" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+          <div class="answer"><p class="todo"><strong>To confirm:</strong> whether attendance is free.</p></div>
+        </details>
+        <details>
+          <summary>Who can attend?<span class="chev" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+          <div class="answer"><p>The conference is designed for school leaders, teachers, policymakers, funders, researchers, practitioners, industry representatives and students.</p><p class="todo"><strong>To confirm:</strong> whether registration is open to all or confirmed by the team.</p></div>
+        </details>
+        <details>
+          <summary>Can I bring a colleague?<span class="chev" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+          <div class="answer"><p class="todo"><strong>To confirm:</strong> whether each person should register separately.</p></div>
+        </details>
+        <details>
+          <summary>What time should I arrive?<span class="chev" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+          <div class="answer"><p>Registration opens at 9:30 AM and the opening session starts at 10:00 AM.</p></div>
+        </details>
+        <details>
+          <summary>Who do I contact with questions?<span class="chev" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+          <div class="answer"><p class="todo"><strong>To add:</strong> contact name, email and phone number.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ================= VIEW: PAST EDITIONS ================= -->
+<div id="view-past" data-view="past-editions" hidden>
+  <section class="page-hero" aria-labelledby="past-title">
+    <div class="wrap">
+      <h1 id="past-title" tabindex="-1">Past editions</h1>
+      <p>What we explored, heard and took away from earlier NEP@WORK gatherings.</p>
+    </div>
+  </section>
+  <div id="editions"></div>
+</div>
+
+<!-- Final call to action (both views) -->
+<section class="final" aria-labelledby="final-title">
+  <svg class="flight-small" viewBox="0 0 520 260" aria-hidden="true" focusable="false">
+    <path d="M10 240 C 140 230, 220 170, 290 120 S 410 40, 470 34"/>
+    <g class="plane" transform="translate(452,6) scale(2.6)"><path d="M22 3 2 11l8 3 3 8z" style="stroke-dasharray:none;stroke-width:.9"/><path d="m10 14 12-11" style="stroke-dasharray:none;stroke-width:.9"/></g>
+  </svg>
+  <div class="wrap">
+    <h2 id="final-title">See you on 9 December</h2>
+    <p>Join state leaders, schools, employers, funders and students at India International Centre, Delhi.</p>
+    <a class="btn btn-light js-register" href="#" target="_blank" rel="noopener">Register now
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logos">
+          <span class="logo-chip"><img src="images/lahi.webp" alt="Lend A Hand India" width="148" height="40"></span>
+          <span class="logo-chip"><img src="images/iteach.webp" alt="iTEACH Schools" width="40" height="52" style="height:52px"></span>
+        </div>
+        <p class="hash">#NEPatWORK</p>
+      </div>
+      <div>
+        <h3>On this site</h3>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#nep">What NEP 2020 says</a></li>
+          <li><a href="#agenda">Agenda</a></li>
+          <li><a href="#venue">Venue</a></li>
+          <li><a href="#faq">Questions</a></li>
+          <li><a href="#past-editions">Past editions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p class="todo"><strong>To add:</strong> contact email and social media links.</p>
+      </div>
+    </div>
+    <p class="legal">Registration is handled through a Google Form run by the organisers. This site has no forms of its own.</p>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+  <div class="lb-inner">
+    <img id="lb-img" src="" alt="">
+    <p id="lb-cap"></p>
+    <div class="lb-controls">
+      <button type="button" id="lb-prev" aria-label="Previous photo">Previous</button>
+      <button type="button" id="lb-close">Close</button>
+      <button type="button" id="lb-next" aria-label="Next photo">Next</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/* =====================================================================
+   SITE CONTENT: edit this block to update the website.
+   - Leave a value as null (or a list empty) and the site shows a
+     clearly marked "to add" note or a "coming soon" message instead.
+   ===================================================================== */
+const SITE = {
+  // Link from the QR code on the invitation poster. Replace if it changes.
+  registerUrl: "https://forms.gle/fiJj7NGQ64gsp4qs9",
+
+  agenda: [
+    { time: "9:30 AM", title: "Registration and student experience zone", text: "", pause: true },
+    { time: "10:00 AM", title: "Opening: What is NEP 2020’s relevance today?", text: "What the policy set out to change and where things stand now, with a short quiz to get everyone thinking." },
+    { time: "10:45 AM", title: "Champions of NEP 2020: Hear from state leaders who are implementing NEP", text: "State education leaders share their challenges and what success looks like, each with a short presentation." },
+    { time: "11:45 AM", title: "Tea break", text: "", pause: true },
+    { time: "12:00 PM", title: "Live classroom demo: NEP 2020 in action", text: "Step into a real secondary class, run live with students, to see the policy at work." },
+    { time: "1:00 PM", title: "Lunch", text: "", pause: true },
+    { time: "2:00 PM", title: "The classroom students need: From learning to livelihoods", text: "School leaders, employers and a student discuss what classrooms must do to prepare young people for work." },
+    { time: "3:00 PM", title: "Spotlight: What are early adopters trying and learning?", text: "Three-minute lightning talks from organisations testing different parts of NEP 2020, followed by their stalls." },
+    { time: "3:30 PM", title: "Investing in NEP 2020: Funders’ POV", text: "Funders discuss what it takes to invest in bringing NEP 2020 alive, and how to measure success." },
+    { time: "4:15 PM", title: "Closing and networking", text: "Agreements, feedback and next steps, then networking over snacks." }
+  ],
+
+  // Speaker sessions. Add people to a session's "people" list:
+  // { name: "", role: "", org: "", photo: "image URL or data URI", video: "link to 1-minute video" }
+  speakerSessions: [
+    { title: "Opening: What is NEP 2020’s relevance today?", time: "10:00 AM", people: [] },
+    { title: "Champions of NEP 2020: State leaders", time: "10:45 AM", people: [] },
+    { title: "Live classroom demo", time: "12:00 PM", people: [] },
+    { title: "From learning to livelihoods", time: "2:00 PM", people: [] },
+    { title: "Investing in NEP 2020: Funders’ POV", time: "3:30 PM", people: [] }
+  ],
+
+  // Spotlight organisations: { name: "", line: "one-line description", logo: "image URL or data URI", url: "website" }
+  spotlight: [],
+
+  // Past editions. Photos: { src: "image URL or data URI", caption: "" }
+  editions: [
+    {
+      title: "NEP@WORK, August 2026",
+      summary: null,
+      quote: null,          // { text: "", by: "Name, role" }
+      takeaways: [],
+      photos: []
+    }
+  ]
+};
+
+/* ============================ Rendering ============================ */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const safeUrl = u => /^(https?:|data:image\/)/i.test(String(u || "")) ? u : "";
+
+document.querySelectorAll(".js-register").forEach(a => { a.href = SITE.registerUrl; });
+
+// Agenda
+$("#agenda-list").innerHTML = SITE.agenda.map(s => `
+  <div class="slot${s.pause ? " pause" : ""}" role="listitem">
+    <time>${esc(s.time)}</time>
+    <div class="slot-body"><h3>${esc(s.title)}</h3>${s.text ? `<p>${esc(s.text)}</p>` : ""}</div>
+  </div>`).join("");
+
+const soonIcon = `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M58 8 6 30l20 6 6 20z"/><path d="M26 36 58 8"/></svg>`;
+
+// Speakers
+(function renderSpeakers() {
+  const el = $("#speakers-list");
+  const anyone = SITE.speakerSessions.some(s => s.people.length);
+  if (!anyone) {
+    el.innerHTML = `<div class="soon">${soonIcon}<div><h3>Speakers announced soon</h3>
+      <p>Speaker names, along with short videos from each of them, will be added here as they are confirmed. Sessions with speakers:</p>
+      <ul>${SITE.speakerSessions.map(s => `<li>${esc(s.time)}: ${esc(s.title)}</li>`).join("")}</ul></div></div>`;
+    return;
+  }
+  el.innerHTML = `<div class="session-list">${SITE.speakerSessions.map(s => `
+    <div class="session"><h3>${esc(s.title)}<small>${esc(s.time)}</small></h3>
+    ${s.people.length ? `<div class="people">${s.people.map(p => {
+      const initials = esc(p.name).split(/\s+/).map(w => w[0]).slice(0, 2).join("");
+      const photo = safeUrl(p.photo);
+      const video = safeUrl(p.video);
+      return `<div class="person">${photo ? `<img src="${esc(photo)}" alt="" loading="lazy">` : `<span class="ph" aria-hidden="true">${initials}</span>`}
+        <div><strong>${esc(p.name)}</strong><span>${esc([p.role, p.org].filter(Boolean).join(", "))}</span>
+        ${video ? `<a href="${esc(video)}" target="_blank" rel="noopener">Watch their 1-minute video</a>` : ""}</div></div>`;
+    }).join("")}</div>` : `<p class="muted" style="margin:0">Speakers for this session will be announced soon.</p>`}
+    </div>`).join("")}</div>`;
+})();
+
+// Spotlight
+(function renderSpotlight() {
+  const el = $("#spotlight-list");
+  if (!SITE.spotlight.length) {
+    el.innerHTML = `<div class="soon">${soonIcon}<div><h3>Organisations announced soon</h3>
+      <p>Stalls are open during the Spotlight session at 3:00 PM and through networking from 4:15 PM.</p></div></div>`;
+    return;
+  }
+  el.innerHTML = `<div class="orgs">${SITE.spotlight.map(o => {
+    const logo = safeUrl(o.logo), url = safeUrl(o.url);
+    return `<article class="org">${logo ? `<img src="${esc(logo)}" alt="${esc(o.name)} logo" loading="lazy">` : ""}
+      <h3>${esc(o.name)}</h3><p class="muted" style="margin:.3rem 0 .6rem">${esc(o.line)}</p>
+      ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">Visit their website</a>` : ""}</article>`;
+  }).join("")}</div>`;
+})();
+
+// Past editions
+let lbPhotos = [], lbIndex = 0;
+(function renderEditions() {
+  const el = $("#editions");
+  el.innerHTML = SITE.editions.map((ed, i) => `
+    <section class="block${i % 2 ? " tint" : ""}" aria-labelledby="ed-${i}">
+      <div class="wrap">
+        <div class="edition">
+          <div>
+            <h2 id="ed-${i}">${esc(ed.title)}</h2>
+            ${ed.summary ? `<p class="lead">${esc(ed.summary)}</p>` : `<p class="todo"><strong>To add:</strong> a short summary of what this edition explored.</p>`}
+            <h3 style="margin:1.6rem 0 .8rem">Key takeaways</h3>
+            ${ed.takeaways.length ? `<ul class="takeaways">${ed.takeaways.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : `<p class="todo"><strong>To add:</strong> three to five key takeaways.</p>`}
+          </div>
+          <div>
+            ${ed.quote ? `<blockquote class="quote"><p>“${esc(ed.quote.text)}”</p><footer>${esc(ed.quote.by)}</footer></blockquote>` : `<p class="todo"><strong>To add:</strong> a participant quote and who said it.</p>`}
+          </div>
+        </div>
+        <h3 style="margin:2.5rem 0 1rem">Photos</h3>
+        ${ed.photos.length ? `<div class="gallery">${ed.photos.map((p, j) => `<button type="button" data-ed="${i}" data-ph="${j}" aria-label="Open photo ${j + 1}${p.caption ? ": " + esc(p.caption) : ""}"><img src="${esc(safeUrl(p.src))}" alt="${esc(p.caption || "")}" loading="lazy"></button>`).join("")}</div>`
+          : `<div class="empty"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="3"/><circle cx="17" cy="20" r="4"/><path d="m6 34 11-9 8 7 6-5 11 9"/></svg>Photos from this edition will appear here once they’re added.</div>`}
+      </div>
+    </section>`).join("") + `
+    <section class="block" aria-label="Register for the next edition"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between">
+      <p class="lead" style="margin:0">The next NEP@WORK is on 9 December 2026 in Delhi.</p>
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap"><a class="btn btn-primary" href="${esc(SITE.registerUrl)}" target="_blank" rel="noopener">Register now</a><a class="btn btn-outline" href="#agenda">See the agenda</a></div>
+    </div></section>`;
+
+  el.addEventListener("click", e => {
+    const b = e.target.closest("button[data-ph]");
+    if (!b) return;
+    lbPhotos = SITE.editions[+b.dataset.ed].photos;
+    openLightbox(+b.dataset.ph);
+  });
+})();
+
+const lb = $("#lightbox");
+function showPhoto(i) {
+  lbIndex = (i + lbPhotos.length) % lbPhotos.length;
+  const p = lbPhotos[lbIndex];
+  $("#lb-img").src = safeUrl(p.src);
+  $("#lb-img").alt = p.caption || `Photo ${lbIndex + 1}`;
+  $("#lb-cap").textContent = (p.caption ? p.caption + " " : "") + `(${lbIndex + 1} of ${lbPhotos.length})`;
+  const multi = lbPhotos.length > 1;
+  $("#lb-prev").hidden = !multi; $("#lb-next").hidden = !multi;
+}
+function openLightbox(i) { showPhoto(i); lb.showModal(); $("#lb-close").focus(); }
+$("#lb-prev").addEventListener("click", () => showPhoto(lbIndex - 1));
+$("#lb-next").addEventListener("click", () => showPhoto(lbIndex + 1));
+$("#lb-close").addEventListener("click", () => lb.close());
+lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+lb.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") showPhoto(lbIndex - 1);
+  if (e.key === "ArrowRight") showPhoto(lbIndex + 1);
+});
+
+/* ============================ Navigation ============================ */
+const nav = $("#main-nav"), menuBtn = $(".menu-btn");
+menuBtn.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open);
+  menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+});
+nav.addEventListener("click", e => {
+  if (e.target.closest("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); menuBtn.setAttribute("aria-label", "Open menu"); }
+});
+
+const homeView = $("#view-home"), pastView = $("#view-past");
+const pastLink = document.querySelector('[data-view-link="past-editions"]');
+let current = null;
+function route() {
+  const name = decodeURIComponent(location.hash.slice(1));
+  const view = name === "past-editions" ? "past" : "home";
+  if (view !== current) {
+    homeView.hidden = view !== "home";
+    pastView.hidden = view !== "past";
+    if (view === "past") pastLink.setAttribute("aria-current", "page"); else pastLink.removeAttribute("aria-current");
+    document.title = view === "past" ? "Past editions | NEP@WORK" : "NEP@WORK 2026 | Bringing NEP 2020 alive in secondary school classrooms";
+    current = view;
+  }
+  if (view === "past") {
+    window.scrollTo(0, 0);
+    $("#past-title").focus({ preventScroll: true });
+  } else if (name && name !== "top") {
+    const target = document.getElementById(name);
+    if (target) requestAnimationFrame(() => target.scrollIntoView());
+  } else if (name === "top") {
+    window.scrollTo(0, 0);
+  }
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
